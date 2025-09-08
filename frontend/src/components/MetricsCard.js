@@ -3,13 +3,17 @@ import { Card, CardContent, Typography, Box } from '@mui/material';
 
 export default function MetricsCard({ title, value, color }) {
   return (
-    <Card sx={{ minHeight: 100, transition: '0.3s', '&:hover': { transform: 'scale(1.03)' } }}>
+    <Card sx={{ borderRadius: 3, minHeight: 100, transition: '0.3s', '&:hover': { transform: 'scale(1.03)' } }}>
       <CardContent>
-        <Typography variant="subtitle2" color="textSecondary" 
-          sx = {{
+        <Typography
+          variant="h6"
+          gutterBottom
+          sx={{
             fontFamily: 'Poppins, sans-serif',
-            fontWeight: 400,  
-          }}>
+            fontWeight: 100,
+            mb: 2,
+          }}
+        >
             {title}
           </Typography>
         <Box sx={{ mt: 1 }}>

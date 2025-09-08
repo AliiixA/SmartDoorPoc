@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:15
+    container_name: smartdoor-db
+    restart: always
+    environment:
+      POSTGRES_USER: smartdoor
+      POSTGRES_PASSWORD: smartdoor
+      POSTGRES_DB: smartdoor
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  api:
+    build: .
+    container_name: smartdoor-api
+    restart: always
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgresql://smartdoor:smartdoor@localhost:5432/smartdoor
+    ports:
+      - "8000:8000"
+volumes:
+  db_data:
